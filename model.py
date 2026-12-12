@@ -13,6 +13,7 @@ Usage:
 """
 
 import difflib
+import gzip
 import json
 import os
 import pickle
@@ -637,7 +638,9 @@ def save_model(model, encoders, top_skills, feature_cols, metrics) -> None:
     # so load_model never pairs an old band model with a fresh main model.
     band_models = metrics.get("_band_models") or {}
     if band_models:
-        with open(BAND_MODEL_PATH, "wb") as f:
+        # gzip-compressed: two 300-tree forests pickle to ~100-150 MB raw, over
+        # GitHub's 100 MB per-file push limit. Compressed they are ~35 MB.
+        with gzip.open(BAND_MODEL_PATH, "wb", compresslevel=6) as f:
             pickle.dump({"band_models": band_models,
                          "log_transform": LOG_TRANSFORM_TARGET}, f)
         print(f"[✓] Band heads saved   → {BAND_MODEL_PATH}")
@@ -665,6 +668,16 @@ def save_model(model, encoders, top_skills, feature_cols, metrics) -> None:
 _MODEL_CACHE: dict = {}
 
 
+def _load_maybe_gzipped(path: str):
+    """Unpickle a file saved either gzip-compressed or as a plain pickle
+    (older band_model.pkl files were written uncompressed)."""
+    with open(path, "rb") as f:
+        is_gzip = f.read(2) == b"\x1f\x8b"
+    opener = gzip.open if is_gzip else open
+    with opener(path, "rb") as f:
+        return pickle.load(f)
+
+
 def load_model(force_reload: bool = False):
     """Load model artefacts from disk, cached after the first call.
 
@@ -689,8 +702,7 @@ def load_model(force_reload: bool = False):
     # before band data existed → predict() falls back to its heuristic range.
     band_models = None
     if os.path.exists(BAND_MODEL_PATH):
-        with open(BAND_MODEL_PATH, "rb") as f:
-            band_models = pickle.load(f).get("band_models")
+        band_models = _load_maybe_gzipped(BAND_MODEL_PATH).get("band_models")
 
     artefacts = (payload["model"], encoders, top_skills, payload["feature_cols"],
                  payload.get("log_transform", LOG_TRANSFORM_TARGET), band_models)
