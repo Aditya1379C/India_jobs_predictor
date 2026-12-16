@@ -12,8 +12,8 @@ the markers is human-maintained.
 ## Latest graded run (auto)
 
 - **Date:** 2026-12-16
-- **Model:** XGBoost, 28 features, 20,083 training samples
-- **Test R2 (LPA):** 0.338  |  **MAE:** 4.49 LPA
+- **Model:** XGBoost, 28 features, 20,135 training samples
+- **Test R2 (LPA):** 0.341  |  **MAE:** 4.49 LPA
 - **Contract:** PASS (SHIP)
 - **Committed on disk:** yes (models/model_metrics.json reflects this run)
 <!-- AUTO:END -->
