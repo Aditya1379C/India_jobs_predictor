@@ -4,6 +4,7 @@ Auto-generated log of each scrape → retrain → report cycle. Newest first.
 
 | Date (UTC) | Total Scraped | Jobs in DB | Training Samples | Model | Test MAE (₹ LPA) | R² | Features |
 |---|---|---|---|---|---|---|---|
+| 2026-12-22 | 107,929 | 21,578 | 20,479 | XGBoost | 4.48 | 0.337 | 28 |
 | 2026-12-21 | 107,575 | 21,524 | 20,430 | XGBoost | 4.5 | 0.334 | 28 |
 | 2026-12-20 | 107,262 | 21,473 | 20,384 | XGBoost | 4.49 | 0.335 | 28 |
 | 2026-12-19 | 106,940 | 21,424 | 20,339 | XGBoost | 4.49 | 0.337 | 28 |
