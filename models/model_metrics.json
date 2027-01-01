@@ -1,7 +1,7 @@
 {
   "best_model": "XGBoost",
   "test_mae_lpa": 4.5,
-  "test_r2": 0.334,
-  "n_samples": 20955,
+  "test_r2": 0.333,
+  "n_samples": 21006,
   "n_features": 28
 }
